@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Techlura – Automating Tomorrow</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #007bff;
+            --secondary-teal: #00bcd4;
+            --gradient-start: #6a11cb;
+            --gradient-end: #2575fc;
+            --dark-bg: #1a1a2e;
+            --darker-bg: #16213e;
+            --text-light: #e0e0e0;
+            --card-bg: #282c44;
+            --border-radius-soft: 12px;
+            --spacing-md: 20px;
+            --spacing-lg: 40px;
+            --max-width: 1200px;
+        }
+        body { font-family: 'Poppins', sans-serif; margin:0; padding:0; background:var(--dark-bg); color:var(--text-light); line-height:1.6; overflow-x:hidden; scroll-behavior:smooth; }
+        .container { max-width:var(--max-width); margin:0 auto; padding:0 var(--spacing-md); }
+        h1,h2,h3 { margin-bottom:var(--spacing-md); font-weight:600; }
+        h1 { font-size:3.5em; }
+        h2 { font-size:2.5em; }
+        p { margin-bottom:1em; font-weight:300; }
+        a { color:var(--secondary-teal); text-decoration:none; transition:color 0.3s; }
+        a:hover { color:var(--primary-blue); }
+        .btn { display:inline-block; padding:12px 25px; border-radius:var(--border-radius-soft); font-weight:500; text-align:center; cursor:pointer; text-transform:uppercase; letter-spacing:0.8px; transition:all 0.3s ease; }
+        .btn-primary { background:linear-gradient(90deg,var(--gradient-start),var(--gradient-end)); color:white; border:none; box-shadow:0 4px 15px rgba(0,123,255,0.3);}
+        .btn-primary:hover { opacity:0.9; transform:translateY(-2px); box-shadow:0 6px 20px rgba(0,123,255,0.4);}
+        .btn-secondary { background:transparent; color:var(--secondary-teal); border:2px solid var(--secondary-teal);}
+        .btn-secondary:hover { background:var(--secondary-teal); color:var(--dark-bg);}
+        header.main-header { background:var(--dark-bg); padding:15px 0; position:sticky; top:0; z-index:1000; box-shadow:0 2px 10px rgba(0,0,0,0.2);}
+        .header-content { display:flex; justify-content:space-between; align-items:center; }
+        .logo { font-size:1.8em; font-weight:700; color:var(--text-light); display:flex; align-items:center; }
+        .logo img { height:30px; margin-right:10px; }
+        .main-nav ul { list-style:none; display:flex; margin:0; padding:0; }
+        .main-nav ul li { margin-left:var(--spacing-md); }
+        .main-nav ul li a { color:var(--text-light); font-weight:500; padding:5px 0; position:relative; }
+        .main-nav ul li a::after { content:''; position:absolute; left:0; bottom:0; width:0; height:2px; background:linear-gradient(90deg,var(--primary-blue),var(--secondary-teal)); transition:width 0.3s; }
+        .main-nav ul li a:hover::after, .main-nav ul li a.active::after { width:100%; }
+        .hero-section { background:var(--darker-bg); padding:100px 0; text-align:center; display:flex; align-items:center; min-height:80vh; position:relative; }
+        .hero-section::before { content:''; position:absolute; top:0; left:0; width:100%; height:100%; background:url('https://via.placeholder.com/1920x1080/1a1a2e/00bcd4?text=Abstract+Tech+Background') no-repeat center/cover; opacity:0.1; z-index:0;}
+        .hero-content { display:flex; align-items:center; justify-content:space-between; text-align:left; position:relative; z-index:1;}
+        .hero-text { flex:1; padding-right:var(--spacing-lg); max-width:60%; }
+        .hero-text h1 { font-size:4.5em; margin-bottom:15px; background:linear-gradient(90deg,var(--primary-blue),var(--secondary-teal)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+        .hero-text h2 { font-size:1.8em; font-weight:300; color:var(--text-light); margin-bottom:var(--spacing-lg);}
+        .hero-buttons .btn { margin-right:var(--spacing-md);}
+        .hero-illustration { flex:1; display:flex; justify-content:center; align-items:center; max-width:40%; }
+        .hero-illustration img { max-width:100%; height:auto; border-radius:var(--border-radius-soft); box-shadow:0 10px 30px rgba(0,123,255,0.3); animation:float 3s ease-in-out infinite; }
+        @keyframes float {0%{transform:translateY(0);}50%{transform:translateY(-10px);}100%{transform:translateY(0);}}
+        section { padding:var(--spacing-lg) 0; position:relative; z-index:1;}
+        section:nth-of-type(even) { background:var(--darker-bg);}
+        .section-header { text-align:center; margin-bottom:var(--spacing-lg);}
+        .section-header h2 { font-size:3em; margin-bottom:10px;}
+        .about-us-section .container { display:flex; align-items:center; gap:var(--spacing-lg);}
+        .about-text { flex:1; }
+        .about-illustration { flex:1; display:flex; justify-content:center; align-items:center;}
+        .about-illustration img { max-width:90%; height:auto; border-radius:var(--border-radius-soft); box-shadow:0 5px 20px rgba(0,123,255,0.2);}
+        .divisions-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:var(--spacing-lg);}
+        .division-card { background:var(--card-bg); padding:var(--spacing-lg); border-radius:var(--border-radius-soft); text-align:center; border:1px solid transparent; transition:all 0.3s ease; box-shadow:0 5px 15px rgba(0,0,0,0.2);}
+        .division-card:hover { border-color:var(--primary-blue); box-shadow:0 8px 25px rgba(0,123,255,0.4); transform:translateY(-5px);}
+        .division-card img { height:60px; margin-bottom:var(--spacing-md);}
+        .division-card h3 { font-size:1.5em; margin-bottom:10px;}
+        .solution-card { background:var(--card-bg); padding:var(--spacing-md); border-radius:var(--border-radius-soft); text-align:left; border:1px solid transparent; transition:all 0.3s ease; box-shadow:0 5px 15px rgba(0,0,0,0.2);}
+        .solution-card:hover { border-color:var(--secondary-teal); box-shadow:0 8px 25px rgba(0,188,212,0.4); transform:translateY(-5px);}
+        .solution-card img { height:50px; margin-bottom:var(--spacing-md);}
+        .solution-card h3 { font-size:1.4em; margin-bottom:8px;}
+        .feature-block { background:var(--card-bg); padding:var(--spacing-md); border-radius:var(--border-radius-soft); border:1px solid transparent; transition:all 0.3s ease; box-shadow:0 3px 10px rgba(0,0,0,0.15); text-align:center;}
+        .feature-block:hover { border-color:var(--gradient-start); box-shadow:0 5px 15px rgba(106,17,203,0.3); transform:translateY(-3px);}
+        .feature-block img { height:50px; margin-bottom:15px;}
+        .testimonial-card { background:var(--card-bg); padding:var(--spacing-md); border-radius:var(--border-radius-soft); border:1px solid transparent; box-shadow:0 5px 15px rgba(0,0,0,0.2); transition:all 0.3s ease;}
+        .testimonial-card:hover { border-color:var(--gradient-end); box-shadow:0 8px 25px rgba(37,117,252,0.3); transform:translateY(-5px);}
+        .testimonial-card p { font-style:italic; margin-bottom:15px;}
+        .testimonial-card .author { font-weight:500; color:var(--secondary-teal);}
+        .cta-section { background:linear-gradient(135deg,var(--darker-bg),var(--dark-bg)); text-align:center; padding:80px 0; border-radius:var(--border-radius-soft); margin:var(--spacing-lg) auto; box-shadow:0 10px 30px rgba(0,0,0,0.3); max-width:var(--max-width);}
+        .main-footer { background:var(--darker-bg); color:var(--text-light); padding:var(--spacing-lg) 0; font-size:0.9em; border-top:1px solid rgba(255,255,255,0.05);}
+        .footer-content { display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--spacing-md);}
+        .footer-col { flex:1; min-width:200px; margin-bottom:var(--spacing-md);}
+        .footer-col h3 { color:var(--secondary-teal); margin-bottom:15px;}
+        .footer-col ul { list-style:none; padding:0; margin:0;}
+        .footer-col ul li { margin-bottom:8px;}
+        .social-icons a { display:inline-block; margin-right:15px; font-size:1.5em; color:var(--text-light);}
+        .social-icons a:hover { color:var(--secondary-teal);}
+        .footer-bottom { text-align:center; padding-top:var(--spacing-md); margin-top:var(--spacing-md); border-top:1px solid rgba(255,255,255,0.05);}
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="main-header">
+    <div class="container header-content">
+        <a href="#" class="logo">
+            <img src="images/image6.jpg" alt="Techlura Logo">
+            Techlura
+        </a>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#solutions">Solutions</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- Hero Section -->
+<section id="home" class="hero-section">
+    <div class="container hero-content">
+        <div class="hero-text">
+            <h1>Techlura – Automating Tomorrow</h1>
+            <h2>Shaping the future through automation and innovation.</h2>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary">Get Started</a>
+                <a href="#about" class="btn btn-secondary">Learn More</a>
+            </div>
+        </div>
+        <div class="hero-illustration">
+            <img src="images/image1.jpg" alt="Abstract AI Illustration">
+        </div>
+    </div>
+</section>
+
+<!-- About Us Section -->
+<section id="about" class="about-us-section">
+    <div class="container">
+        <div class="about-text">
+            <div class="section-header" style="text-align: left;">
+                <h2>About Us</h2>
+                <p>Innovation Today, Automating Tomorrow</p>
+            </div>
+            <p>Techlura is a forward-thinking startup driven by the vision of shaping the future through automation and innovation. We build impactful solutions that simplify lives, empower industries, and transform education.</p>
+            <p>Our mission is to empower people and organizations by merging automation with innovation, creating solutions that make tomorrow smarter, simpler, and more sustainable.</p>
+        </div>
+        <div class="about-illustration">
+            <img src="images/image2.jpg" alt="Futuristic Tech Scene">
+        </div>
+    </div>
+</section>
+
+<!-- Our Divisions Section -->
+<section id="services">
+    <div class="container">
+        <div class="section-header">
+            <h2>Our Divisions</h2>
+            <p>Innovating across multiple domains</p>
+        </div>
+        <div class="divisions-grid">
+            <div class="division-card">
+                <img src="images/image3.jpg" alt="Division 1">
+                <h3>Automation</h3>
+                <p>Transforming industries with smart automation solutions.</p>
+            </div>
+            <div class="division-card">
+                <img src="images/image4.jpg" alt="Division 2">
+                <h3>Education</h3>
+                <p>Creating innovative educational tools for the future.</p>
+            </div>
+            <div class="division-card">
+                <img src="images/image5.jpg" alt="Division 3">
+                <h3>Research</h3>
+                <p>Pioneering research in AI and emerging technologies.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Solutions Section -->
+<section id="solutions">
+    <div class="container">
+        <div class="section-header">
+            <h2>Featured Solutions</h2>
+            <p>Cutting-edge solutions to empower your business.</p>
+        </div>
+        <div class="divisions-grid">
+            <div class="solution-card">
+                <img src="images/image1.jpg" alt="Solution 1">
+                <h3>AI Automation</h3>
+                <p>Smart AI systems that reduce manual workload.</p>
+            </div>
+            <div class="solution-card">
+                <img src="images/image3.jpg" alt="Solution 2">
+                <h3>IoT Integration</h3>
+                <p>Seamless connectivity across devices and platforms.</p>
+            </div>
+            <div class="solution-card">
+                <img src="images/image4.jpg" alt="Solution 3">
+                <h3>Smart Learning</h3>
+                <p>Innovative tools for modern education and training.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us Section -->
+<section>
+    <div class="container">
+        <div class="section-header">
+            <h2>Why Choose Us</h2>
+            <p>Our commitment to innovation and quality</p>
+        </div>
+        <div class="divisions-grid">
+            <div class="feature-block">
+                <img src="images/image5.jpg" alt="Feature 1">
+                <h3>Innovative</h3>
+                <p>We bring creative solutions to real-world problems.</p>
+            </div>
+            <div class="feature-block">
+                <img src="images/image4.jpg" alt="Feature 2">
+                <h3>Reliable</h3>
+                <p>Delivering consistent results with top quality standards.</p>
+            </div>
+            <div class="feature-block">
+                <img src="images/image5.jpg" alt="Feature 3">
+                <h3>Future-Ready</h3>
+                <p>Solutions designed to meet tomorrow’s challenges.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section>
+    <div class="container">
+        <div class="section-header">
+            <h2>Testimonials</h2>
+            <p>What our clients say about us</p>
+        </div>
+        <div class="divisions-grid">
+            <div class="testimonial-card">
+                <p>"Techlura transformed our workflow with their AI automation tools!"</p>
+                <div class="author">- Alex Johnson</div>
+            </div>
+            <div class="testimonial-card">
+                <p>"The IoT solutions provided by Techlura are top-notch."</p>
+                <div class="author">- Maria Lopez</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action Section -->
+<section class="cta-section">
+    <h2>Ready to Automate Your Future?</h2>
+    <p>Get in touch with us today and start transforming your business with Techlura.</p>
+    <a href="#contact" class="btn btn-primary">Contact Us</a>
+</section>
+
+<!-- Footer -->
+<footer class="main-footer">
+    <div class="container footer-content">
+        <div class="footer-col">
+            <h3>Techlura</h3>
+            <p>Empowering innovation through automation and education.</p>
+        </div>
+        <div class="footer-col">
+           
